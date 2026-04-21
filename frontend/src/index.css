@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body {
+    @apply bg-surface-950 text-stone-200 font-sans;
+    overflow-x: hidden;
+  }
+  ::selection { @apply bg-accent/30 text-white; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-stone-700 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-stone-600; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2.5 bg-accent-500 hover:bg-accent-600 text-white font-medium text-sm rounded-xl transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.98];
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-4 py-2.5 bg-surface-800 hover:bg-surface-700 text-stone-200 font-medium text-sm rounded-xl ring-1 ring-stone-700/50 transition-all duration-200 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-3 py-2 text-stone-400 hover:text-stone-200 hover:bg-surface-800 font-medium text-sm rounded-lg transition-all duration-200;
+  }
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-4 py-2.5 bg-red-500/10 hover:bg-red-500/20 text-red-400 font-medium text-sm rounded-xl ring-1 ring-red-500/20 transition-all duration-200;
+  }
+  .card {
+    @apply bg-surface-900 rounded-2xl ring-1 ring-stone-800/60 p-5 transition-all duration-200;
+  }
+  .card-hover {
+    @apply hover:ring-stone-700/80 hover:shadow-lg hover:shadow-black/20 hover:-translate-y-0.5;
+  }
+  .input {
+    @apply w-full px-4 py-3 bg-surface-900 text-stone-200 rounded-xl ring-1 ring-stone-700/50 focus:ring-2 focus:ring-accent/50 focus:outline-none placeholder-stone-500 text-sm transition-all duration-200;
+  }
+  .badge {
+    @apply inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-lg;
+  }
+  .badge-amber { @apply bg-amber-500/10 text-amber-400 ring-1 ring-amber-500/20; }
+  .badge-green { @apply bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/20; }
+  .badge-red { @apply bg-red-500/10 text-red-400 ring-1 ring-red-500/20; }
+  .badge-blue { @apply bg-blue-500/10 text-blue-400 ring-1 ring-blue-500/20; }
+  .badge-stone { @apply bg-stone-500/10 text-stone-400 ring-1 ring-stone-500/20; }
+}
+
+/* Flashcard 3D flip */
+.perspective { perspective: 1200px; }
+.preserve-3d { transform-style: preserve-3d; }
+.backface-hidden { backface-visibility: hidden; }
+.rotate-y-180 { transform: rotateY(180deg); }
+
+/* Toast animation */
+@keyframes toastSlide {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.toast-enter { animation: toastSlide 0.3s ease-out; }
